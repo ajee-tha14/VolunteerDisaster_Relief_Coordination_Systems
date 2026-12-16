@@ -1,0 +1,58 @@
+:root {
+  /* Navy Blue & Emergency Orange Theme */
+  --navy-950: #081226;
+  --navy-900: #0d1b36;
+  --navy-800: #13274c;
+  --navy-700: #1c3869;
+  --navy-600: #294e8c;
+  --navy-100: #e8effa;
+  --navy-50: #f3f7fc;
+
+  --orange-600: #d9480f;
+  --orange-500: #f25c19;
+  --orange-400: #ff7a3d;
+  --orange-100: #fff0e8;
+
+  /* Neutrals */
+  --bg-app: #f4f6fa;
+  --bg-card: #ffffff;
+  --bg-muted: #f8fafc;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Semantic Status Colors */
+  --status-critical-bg: #fee2e2;
+  --status-critical-text: #b91c1c;
+  --status-high-bg: #ffedd5;
+  --status-high-text: #c2410c;
+  --status-medium-bg: #fef3c7;
+  --status-medium-text: #b45309;
+  --status-low-bg: #e0f2fe;
+  --status-low-text: #0369a1;
+  --status-success-bg: #dcfce7;
+  --status-success-text: #15803d;
+  --status-neutral-bg: #f1f5f9;
+  --status-neutral-text: #334155;
+
+  /* Typography & Radii */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(13, 27, 54, 0.06);
+  --shadow-md: 0 4px 12px rgba(13, 27, 54, 0.08);
+  --shadow-lg: 0 12px 30px rgba(13, 27, 54, 0.14);
+
+  /* Layout */
+  --sidebar-width: 264px;
+  --topbar-height: 68px;
+}
