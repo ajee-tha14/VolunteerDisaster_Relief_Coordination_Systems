@@ -29,9 +29,10 @@ app:
     secret: ${JWT_SECRET:change_this_local_development_secret_key_to_at_least_32_bytes}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   scoring:
-    severity-weight: 4.0
-    urgency-weight: 4.0
+    severity-weight: 3.5
+    urgency-weight: 3.5
     population-max-bonus: 20.0
     population-divisor: 500.0
+    support-max-bonus: 10.0
   volunteer:
     max-active-tasks: 3
