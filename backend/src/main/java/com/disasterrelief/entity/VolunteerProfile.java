@@ -26,7 +26,7 @@ public class VolunteerProfile {
     @Column(columnDefinition = "TEXT")
     private String skills;
 
-    @Enumerated(EnumType.STRING)
+    @Convert(converter = VolunteerAvailabilityConverter.class)
     @Column(length = 50)
     private VolunteerAvailability availability = VolunteerAvailability.AVAILABLE;
 
