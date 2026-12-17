@@ -52,6 +52,7 @@ const NAV_BY_ROLE = {
     { to: '/coordinator/assign', label: 'Volunteer Assignment', icon: UserCheck },
     { to: '/coordinator/tasks', label: 'Task Monitoring', icon: ClipboardList },
     { to: '/coordinator/resources', label: 'Resource Monitoring', icon: Package },
+    { to: '/coordinator/sos', label: 'SOS Alerts', icon: AlertTriangle },
     { to: '/coordinator/reports', label: 'Reports', icon: BarChart3 },
   ],
 };

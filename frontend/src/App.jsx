@@ -32,6 +32,7 @@ import CoordinatorVolunteersPage from './pages/coordinator/CoordinatorVolunteers
 import CoordinatorAssignPage from './pages/coordinator/CoordinatorAssignPage';
 import CoordinatorTasksPage from './pages/coordinator/CoordinatorTasksPage';
 import CoordinatorResourcesPage from './pages/coordinator/CoordinatorResourcesPage';
+import CoordinatorSosPage from './pages/coordinator/CoordinatorSosPage';
 import CoordinatorReportsPage from './pages/coordinator/CoordinatorReportsPage';
 
 export default function App() {
@@ -72,6 +73,7 @@ export default function App() {
       <Route path="/coordinator/assign" element={<ProtectedRoute allowedRoles={['RELIEF_COORDINATOR']}><CoordinatorAssignPage /></ProtectedRoute>} />
       <Route path="/coordinator/tasks" element={<ProtectedRoute allowedRoles={['RELIEF_COORDINATOR']}><CoordinatorTasksPage /></ProtectedRoute>} />
       <Route path="/coordinator/resources" element={<ProtectedRoute allowedRoles={['RELIEF_COORDINATOR']}><CoordinatorResourcesPage /></ProtectedRoute>} />
+      <Route path="/coordinator/sos" element={<ProtectedRoute allowedRoles={['RELIEF_COORDINATOR']}><CoordinatorSosPage /></ProtectedRoute>} />
       <Route path="/coordinator/reports" element={<ProtectedRoute allowedRoles={['RELIEF_COORDINATOR']}><CoordinatorReportsPage /></ProtectedRoute>} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
