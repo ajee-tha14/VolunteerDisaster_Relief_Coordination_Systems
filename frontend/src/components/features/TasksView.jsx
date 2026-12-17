@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CheckCheck, Plus, Trash2, UserPlus } from 'lucide-react';
 import Modal from '../Modal';
+import PaginationBar from '../PaginationBar';
 import StatusBadge from '../StatusBadge';
 import LoadingState from '../LoadingState';
 import { reliefService } from '../../services/reliefService';
@@ -22,6 +23,8 @@ export default function TasksView({ canCreate = true, canDelete = false, default
   const [assignments, setAssignments] = useState([]);
   const [statusFilter, setStatusFilter] = useState('');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(0);
+  const pageSize = 8;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
@@ -178,6 +181,7 @@ export default function TasksView({ canCreate = true, canDelete = false, default
         ) : tasks.length === 0 ? (
           <div className="empty-box">No relief tasks found.</div>
         ) : (
+          <>
           <div className="table-wrap">
             <table className="data-table">
               <thead>
@@ -191,7 +195,7 @@ export default function TasksView({ canCreate = true, canDelete = false, default
                 </tr>
               </thead>
               <tbody>
-                {tasks.map((t) => (
+                {tasks.slice(page * pageSize, (page + 1) * pageSize).map((t) => (
                   <tr key={t.id}>
                     <td>
                       <strong>{t.title}</strong>
@@ -225,6 +229,13 @@ export default function TasksView({ canCreate = true, canDelete = false, default
               </tbody>
             </table>
           </div>
+          <PaginationBar
+            page={page}
+            totalPages={Math.max(1, Math.ceil(tasks.length / pageSize))}
+            totalItems={tasks.length}
+            onPageChange={setPage}
+          />
+          </>
         )}
       </div>
 

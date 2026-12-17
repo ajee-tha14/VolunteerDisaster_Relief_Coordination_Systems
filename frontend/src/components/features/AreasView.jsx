@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import Modal from '../Modal';
+import PaginationBar from '../PaginationBar';
 import StatusBadge from '../StatusBadge';
 import LoadingState from '../LoadingState';
 import { reliefService } from '../../services/reliefService';
@@ -21,6 +22,8 @@ export default function AreasView({ canEdit = false, canDelete = false }) {
   const [disasters, setDisasters] = useState([]);
   const [priorityFilter, setPriorityFilter] = useState('');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(0);
+  const pageSize = 8;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
@@ -149,6 +152,7 @@ export default function AreasView({ canEdit = false, canDelete = false }) {
       ) : areas.length === 0 ? (
         <div className="empty-box">No affected areas found. Create a disaster first, then register affected zones.</div>
       ) : (
+        <>
         <div className="table-wrap">
           <table className="data-table">
             <thead>
@@ -164,7 +168,7 @@ export default function AreasView({ canEdit = false, canDelete = false }) {
               </tr>
             </thead>
             <tbody>
-              {areas.map((a) => (
+              {areas.slice(page * pageSize, (page + 1) * pageSize).map((a) => (
                 <tr key={a.id}>
                   <td>
                     <strong>{a.areaName}</strong>
@@ -197,6 +201,13 @@ export default function AreasView({ canEdit = false, canDelete = false }) {
             </tbody>
           </table>
         </div>
+        <PaginationBar
+          page={page}
+          totalPages={Math.max(1, Math.ceil(areas.length / pageSize))}
+          totalItems={areas.length}
+          onPageChange={setPage}
+        />
+        </>
       )}
 
       <Modal isOpen={modalOpen} title={editingId ? 'Update Affected Area' : 'Add Affected Area'} onClose={() => setModalOpen(false)}>
