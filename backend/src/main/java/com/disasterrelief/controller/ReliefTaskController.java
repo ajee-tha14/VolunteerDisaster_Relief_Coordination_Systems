@@ -1,6 +1,7 @@
 package com.disasterrelief.controller;
 
 import com.disasterrelief.dto.ApiResponse;
+import com.disasterrelief.dto.PageResponse;
 import com.disasterrelief.dto.ReliefTaskRequest;
 import com.disasterrelief.dto.ReliefTaskResponse;
 import com.disasterrelief.enums.PriorityLevel;
@@ -33,6 +34,19 @@ public class ReliefTaskController {
             @RequestParam(required = false) String skill,
             @RequestParam(required = false) String search) {
         return ApiResponse.ok("Relief tasks retrieved.", taskService.list(status, priority, areaId, skill, search));
+    }
+
+    @GetMapping("/paged")
+    public ApiResponse<PageResponse<ReliefTaskResponse>> listPaged(
+            @RequestParam(required = false) TaskStatus status,
+            @RequestParam(required = false) PriorityLevel priority,
+            @RequestParam(required = false) Integer areaId,
+            @RequestParam(required = false) String skill,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        List<ReliefTaskResponse> all = taskService.list(status, priority, areaId, skill, search);
+        return ApiResponse.ok("Paged relief tasks retrieved.", PageResponse.of(all, page, size));
     }
 
     @GetMapping("/available")

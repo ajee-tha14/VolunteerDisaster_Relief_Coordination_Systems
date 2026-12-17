@@ -3,6 +3,7 @@ package com.disasterrelief.controller;
 import com.disasterrelief.dto.AffectedAreaRequest;
 import com.disasterrelief.dto.AffectedAreaResponse;
 import com.disasterrelief.dto.ApiResponse;
+import com.disasterrelief.dto.PageResponse;
 import com.disasterrelief.enums.PriorityLevel;
 import com.disasterrelief.service.AffectedAreaService;
 import jakarta.validation.Valid;
@@ -28,6 +29,17 @@ public class AffectedAreaController {
             @RequestParam(required = false) PriorityLevel priorityLevel,
             @RequestParam(required = false) String search) {
         return ApiResponse.ok("Affected areas retrieved.", areaService.list(disasterId, priorityLevel, search));
+    }
+
+    @GetMapping("/paged")
+    public ApiResponse<PageResponse<AffectedAreaResponse>> listPaged(
+            @RequestParam(required = false) Integer disasterId,
+            @RequestParam(required = false) PriorityLevel priorityLevel,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        List<AffectedAreaResponse> all = areaService.list(disasterId, priorityLevel, search);
+        return ApiResponse.ok("Paged affected areas retrieved.", PageResponse.of(all, page, size));
     }
 
     @PostMapping
